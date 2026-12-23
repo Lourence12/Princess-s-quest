@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Princess's Quest</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: #000; }
+body { display: grid; place-items: center; overflow: hidden; }
+#menu {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: url("menu.jpg") center / 100% 100% no-repeat;
+}
+#play {
+  position: absolute;
+  left: 19%; top: 49%;
+  transform: translate(-50%, -50%);
+  width: 9%; aspect-ratio: 1;
+  padding: 0; border: 0; border-radius: 50%; overflow: hidden;
+  background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#play img { display: block; width: 100%; height: 100%; }
+#play:active { transform: translate(-50%, -50%) scale(.95); }
+#play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+#notice {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: #111; color: white; padding: 1em; border: 1px solid white;
+  text-align: center; font: 16px sans-serif; cursor: pointer;
+}
+</style>
+</head>
+<body>
+<main id="menu">
+  <button id="play" aria-label="Начать игру"><img src="play.png" alt=""></button>
+  <button id="notice" hidden>Первый этаж ещё не добавлен. Закрыть</button>
+</main>
+<script>
+const play = document.getElementById("play");
+const notice = document.getElementById("notice");
+play.addEventListener("click", () => { notice.hidden = false; });
+notice.addEventListener("click", () => { notice.hidden = true; });
+</script>
+</body>
+</html>
